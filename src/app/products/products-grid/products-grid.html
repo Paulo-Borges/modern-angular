@@ -1,8 +1,18 @@
-<div class="grid">
-  <app-product-card />
-  <app-product-card />
-  <app-product-card />
-  <app-product-card />
-  <app-product-card />
-  <app-product-card />
+<div class="products-container">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search Products</mat-label>
+    <input matInput [(ngModel)]="searchTerm" placeholder="e.g. headpones" />
+  </mat-form-field>
+
+  <div class="products-grid">
+    @for (product of filteredProducts(); track product.id) {
+      <app-product-card [product]="product" (addToCart)="onAddToCard($event)" />
+    } @empty {
+      <div class="empty-state">
+        <mat-icon>inventory_2</mat-icon>
+        <h3>Não tem produtos</h3>
+        <p>Retorne mais tarde</p>
+      </div>
+    }
+  </div>
 </div>

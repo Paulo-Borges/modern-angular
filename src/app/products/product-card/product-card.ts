@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { Product } from '../product';
 
 @Component({
   selector: 'app-product-card',
@@ -8,4 +9,13 @@ import { MatCardModule } from '@angular/material/card';
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
 })
-export class ProductCard {}
+export class ProductCard {
+  readonly product = input.required<Product>();
+  readonly addButtonLabel = input('Add to Cart');
+
+  readonly addToCart = output<Product>();
+
+  protected onAddToCard(): void {
+    this.addToCart.emit(this.product());
+  }
+}
